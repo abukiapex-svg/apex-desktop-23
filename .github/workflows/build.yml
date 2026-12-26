@@ -1,5 +1,5 @@
 
-name: APEX DESKTOP 2.0 APK Build
+name: APEX DESKTOP 2.0
 
 on:
   workflow_dispatch:
@@ -12,17 +12,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Setup JDK
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Build APK
         run: gradle assembleDebug
@@ -30,5 +32,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: APEX-DESKTOP-2-APK
+          name: APEX-DESKTOP-2
           path: app/build/outputs/apk/debug/app-debug.apk
+
